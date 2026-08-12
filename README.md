@@ -38,7 +38,6 @@ Este projeto é um trabalho acadêmico que combina:
 
 ### Banco de Dados
 - **Firebase Firestore** - Banco de dados em tempo real (NoSQL)
-- **SQLite** - Persistência local com `sqflite`
 
 ### Autenticação e Backend
 - **Firebase Authentication** - Gerenciamento de usuários e autenticação
@@ -89,14 +88,12 @@ graph LR
     Provider --> Repo["Repositories<br/>(Data Access)"]
     Repo --> Models["Models<br/>(Data Structures)"]
     Repo --> Firebase["Firebase<br/>(Backend)"]
-    Repo --> SQLite["SQLite<br/>(Local Cache)"]
     
     style UI fill:#4A90E2
     style Provider fill:#7B68EE
     style Repo fill:#FF6B6B
     style Models fill:#50C878
     style Firebase fill:#FFA500
-    style SQLite fill:#95A5A6
 ```
 
 ### Camadas Principais
@@ -113,7 +110,7 @@ graph LR
 
 3. **Data Layer**
    - Repositories em `lib/repositories/`
-   - Acesso a dados via Firebase e SQLite
+   - Acesso a dados via Firebase
    - Models em `lib/models/`
 
 4. **Backend**
@@ -343,15 +340,6 @@ service cloud.firestore {
 }
 ```
 
-### SQLite (Local)
-
-Para cache local e funcionalidade offline (usando `sqflite`):
-
-```dart
-import 'package:sqflite/sqflite.dart';
-// Banco de dados local gerenciado nos providers
-```
-
 ## Testes
 
 Atualmente o projeto não possui testes automatizados configurados.
@@ -459,12 +447,6 @@ Razões:
 - Cloud Storage para imagens
 - Sem servidor para manter
 
-### SQLite Local
-Suporte offline através de cache local com sqflite, permitindo:
-- Funcionalidade sem conectividade
-- Performance melhorada em listas grandes
-- Sincronização posterior com Firestore
-
 ## Decisões de Arquitetura
 
 1. **Separação em Camadas**
@@ -494,11 +476,9 @@ Suporte offline através de cache local com sqflite, permitindo:
 - [ ] Implementar sistema de notificações push
 - [ ] Criar dashboard web para análise centralizada de dados
 - [ ] Adicionar suporte a múltiplos idiomas (i18n)
-- [ ] Implementar versionamento offline de dados
 - [ ] Criar API REST para integração com sistemas externos
 - [ ] Implementar analytics para rastreamento de comportamento do usuário
 - [ ] Adicionar temas light/dark mode com persistência
-- [ ] Melhorar performance de listas grandes com virtualization
 
 ## Autor
 
